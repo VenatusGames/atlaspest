@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 140">
+  <defs>
+    <clipPath id="shield">
+      <path d="M64 0 126 21v34c0 40-25 67-62 85C27 122 2 95 2 55V21Z"/>
+    </clipPath>
+  </defs>
+  <g clip-path="url(#shield)">
+    <path fill="#102b45" d="M0 0h128v140H0z"/>
+    <path fill="#00a78e" d="M64 0h64v140H64z"/>
+    <path fill="#102b45" d="m64 51 44 89H20Z"/>
+    <path fill="white" d="M64 16 14 111l15 10 35-69 35 69 15-10Z"/>
+    <g fill="white">
+      <circle cx="64" cy="87" r="4.6"/>
+      <path d="M54 99a10 9 0 0 1 20 0zm0 2h9v16c-6-1-9-6-9-12zm11 0h9v4c0 6-3 11-9 12Z"/>
+    </g>
+    <path fill="none" stroke="white" stroke-width="2.7" stroke-linecap="round" d="m61 85-2-4m8 4 2-4M56 97l-5-5m21 5 5-5m-21 11h-8m24 0h8m-24 6-6 6m22-6 6 6"/>
+  </g>
+</svg>

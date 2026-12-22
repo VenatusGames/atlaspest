@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-18 -34 36 68">
+  <defs>
+    <linearGradient id="wing" x1="0" x2="1">
+      <stop stop-color="#271109"/>
+      <stop offset=".09" stop-color="#854625"/>
+      <stop offset=".2" stop-color="#4e210f"/>
+      <stop offset=".45" stop-color="#87401a"/>
+      <stop offset=".7" stop-color="#a35a29"/>
+      <stop offset="1" stop-color="#55200e"/>
+    </linearGradient>
+    <radialGradient id="neck" cx=".4" cy=".3" r=".7">
+      <stop stop-color="#b36b3b"/>
+      <stop offset=".26" stop-color="#753312"/>
+      <stop offset=".65" stop-color="#3c170e"/>
+      <stop offset=".91" stop-color="#5e240f"/>
+      <stop offset="1" stop-color="#271008"/>
+    </radialGradient>
+    <linearGradient id="tint" x2="0" y2="1">
+      <stop stop-color="#200a04" stop-opacity=".9"/>
+      <stop offset=".28" stop-color="#200a04" stop-opacity=".1"/>
+      <stop offset=".6" stop-color="#fbb767" stop-opacity=".07"/>
+      <stop offset="1" stop-color="#200a04" stop-opacity=".9"/>
+    </linearGradient>
+    <g id="side">
+      <path fill="url(#wing)" stroke="#281209" stroke-width="1.2" d="M-10-16Q-17-7-13 14Q-11 25-2 31L.6 32 0-14Z"/>
+      <path d="M-11-11C-14 0-10 22-2 27M-4-13Q-7 1-1 27M-9-13Q-10 4-4 16M-1-10V16" stroke="#421609" stroke-width=".6" opacity=".8" fill="none"/>
+      <path d="M-10-10Q-12 1-7 14M-7-11Q-7 6-3 17M-2-10V9" fill="none" stroke="#ed9f54" opacity=".55" stroke-width=".7"/>
+      <path fill="url(#tint)" d="M-10-16Q-17-7-13 14Q-11 25-2 31L0 32 0-14Z"/>
+      <ellipse cx="-5" cy="-28" rx="2.8" ry="3.4" fill="#170d0a"/>
+      <circle cx="-5.6" cy="-29.2" r=".8" fill="#ffeece"/>
+    </g>
+  </defs>
+  <path d="M-5 25-9 33-2 28H2L9 33 5 25" fill="#35150c"/>
+  <ellipse rx="15" ry="25" cy="4" fill="#220f08"/>
+  <ellipse rx="6.5" ry="6" cy="-27" fill="url(#neck)" stroke="#241209"/>
+  <use href="#side"/>
+  <use href="#side" transform="scale(-1 1)"/>
+  <path d="M-12-14Q-11-28 0-28Q11-28 12-14Q9-8 0-8Q-9-8-12-14Z" fill="url(#neck)" stroke="#2d1209" stroke-width="1.4"/>
+  <path d="M-10-16Q-7-29 4-26M-10-14Q-5-10 1-11" stroke="#ffc77b" stroke-width="1.3" opacity=".6" fill="none"/>
+  <path d="M-7-20Q-6-25-1-24Q-4-23-7-20" fill="#ffedc8" opacity=".8"/>
+</svg>

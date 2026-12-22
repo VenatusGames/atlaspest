@@ -1,0 +1,22 @@
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*~
+
+# Local configuration
+.env
+.env.*
+!.env.example
+
+# Development dependencies and output
+node_modules/
+.cache/
+dist/
+coverage/
+playwright-report/
+test-results/
+*.log

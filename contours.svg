@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 562" preserveAspectRatio="none">
+  <defs>
+    <path id="ridge" d="M-370 387C-232 248-112 393-97 231S90 220 77 83 262 70 256-82 445-153 457-275"/>
+    <radialGradient id="fade" cx="0" cy="0" r="0.74">
+      <stop stop-color="#009b89" stop-opacity=".24"/>
+      <stop offset=".66" stop-color="#009b89" stop-opacity=".13"/>
+      <stop offset="1" stop-color="#009b89" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="lines" width="1000" height="562" patternUnits="userSpaceOnUse" fill="none" stroke="white" stroke-width="1.1">
+      <use href="#ridge" transform="translate(0 0)"/>
+      <use href="#ridge" transform="translate(13 8)"/>
+      <use href="#ridge" transform="translate(26 16)"/>
+      <use href="#ridge" transform="translate(39 24)"/>
+      <use href="#ridge" transform="translate(52 32)"/>
+      <use href="#ridge" transform="translate(65 40)"/>
+      <use href="#ridge" transform="translate(78 48)"/>
+      <use href="#ridge" transform="translate(91 56)"/>
+      <use href="#ridge" transform="translate(104 64)"/>
+      <use href="#ridge" transform="translate(117 72)"/>
+      <use href="#ridge" transform="translate(130 80)"/>
+      <use href="#ridge" transform="translate(143 88)"/>
+      <use href="#ridge" transform="translate(156 96)"/>
+      <use href="#ridge" transform="translate(169 104)"/>
+      <use href="#ridge" transform="translate(182 112)"/>
+      <use href="#ridge" transform="translate(195 120)"/>
+      <use href="#ridge" transform="translate(208 128)"/>
+      <use href="#ridge" transform="translate(221 136)"/>
+      <use href="#ridge" transform="translate(234 144)"/>
+      <use href="#ridge" transform="translate(247 152)"/>
+      <use href="#ridge" transform="translate(260 160)"/>
+      <use href="#ridge" transform="translate(273 168)"/>
+    </pattern>
+    <mask id="mask">
+      <rect width="1000" height="562" fill="url(#lines)"/>
+    </mask>
+    <rect id="corner" width="1000" height="562" fill="url(#fade)" mask="url(#mask)"/>
+  </defs>
+  <use href="#corner"/>
+  <use href="#corner" transform="rotate(180 500 281)"/>
+</svg>
