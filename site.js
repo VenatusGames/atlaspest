@@ -59,7 +59,7 @@
     return remaining > 2;
   }
 
-  // Let the browser handle touch scrolling all the way to each section edge.
+  // Only desktop layouts page through sections with the wheel.
   const nativeScroll = matchMedia('(pointer: coarse), (max-width: 800px)');
   function stepPage(direction) {
     if (scrollY >= footer.offsetTop - 2) {
@@ -275,7 +275,13 @@
   function report(text, error = false) {
     status.textContent = text;
     status.toggleAttribute('data-error', error);
-    const pane = nativeScroll.matches ? contact : form.closest('.pane');
+    if (nativeScroll.matches) {
+      if (submit.getBoundingClientRect().top < innerHeight && status.getBoundingClientRect().bottom > innerHeight) {
+        status.scrollIntoView({block:'nearest'});
+      }
+      return;
+    }
+    const pane = form.closest('.pane');
     const bottom = status.getBoundingClientRect().bottom;
     const overflow = bottom - pane.getBoundingClientRect().bottom;
     if (overflow > 0 && overflow < pane.clientHeight) pane.scrollBy({top:overflow + 18});

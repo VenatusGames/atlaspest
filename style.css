@@ -864,16 +864,18 @@ main:has(.hero) + .site-footer {
   main:has(.hero) + .site-footer .footer-grid { padding-top:18px; }
 }
 
-/* The document snaps between screens. Inside a screen, let the entire
-   section scroll natively, with no snap points or separate pane scroller. */
+/* Phones and tablets scroll as one page, without section snapping. */
 @media (pointer:coarse), (max-width:800px) {
+  html:has(.hero) { scroll-snap-type:none; }
+  main:has(.hero) > section, main:has(.hero) + .site-footer {
+    height:auto;
+    min-height:100vh;
+    min-height:100svh;
+  }
   main > section:not(.hero) {
-    overflow-y:auto;
-    scrollbar-width:none;
-    scroll-padding-top:var(--edge);
     grid-template-rows:var(--edge) minmax(min-content,1fr) var(--edge);
   }
-  .pane { overflow:visible; }
+  .pane { overflow:clip visible; }
   /* The next-section link belongs after the last item, even on short phones. */
   main > section:not(.hero) .scroll {
     position:static;
@@ -884,6 +886,6 @@ main:has(.hero) + .site-footer {
   html:has(#contact :is(input, textarea):focus) {
     scroll-behavior:auto;
   }
-  #contact :is(input, textarea) { scroll-margin-block:12px; }
+  #contact :is(input, textarea) { scroll-margin-block:var(--edge) 12px; }
 }
 
