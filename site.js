@@ -59,7 +59,9 @@
     return remaining > 2;
   }
 
-  // Both input methods page through tall content before leaving its section.
+  // Only the desktop wheel pages through nested panels. Touch and narrow
+  // layouts have a single native scroller, including for long sections.
+  const nativeScroll = matchMedia('(pointer: coarse), (max-width: 800px)');
   function stepPage(direction) {
     if (scrollY >= footer.offsetTop - 2) {
       contact.scrollIntoView({block:'start'});
@@ -78,7 +80,7 @@
     (sections[next] || footer).scrollIntoView({block:'start'});
   }
 
-  window.addEventListener('wheel', event => {
+  function onWheel(event) {
     if (event.ctrlKey || event.metaKey || event.shiftKey || document.querySelector('dialog[open]') ||
         Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
     const direction = Math.sign(event.deltaY);
@@ -91,47 +93,14 @@
     lastWheel = event.timeStamp;
     lastDirection = direction;
     if (!continuing) stepPage(direction);
-  }, {passive: false});
-
-  // Claim only single-finger vertical swipes. Leave taps, zoom, horizontal
-  // controls, text editing, dialogs and the long footer to the browser.
-  const main = document.querySelector('main');
-  let gesture = null;
-  main.addEventListener('touchstart', event => {
-    gesture = null;
-    if (event.touches.length !== 1 || window.visualViewport?.scale > 1 ||
-        event.target.closest('dialog, nav, textarea, input') ||
-        document.activeElement.matches('input, textarea') || document.querySelector('dialog[open]')) return;
-    const touch = event.touches[0];
-    gesture = {x:touch.clientX, y:touch.clientY, vertical:false};
-  }, {passive:true});
-  main.addEventListener('touchmove', event => {
-    if (!gesture) return;
-    if (!event.cancelable || event.touches.length !== 1) {
-      gesture = null;
-      return;
-    }
-    const touch = event.touches[0];
-    const dx = Math.abs(touch.clientX - gesture.x);
-    const dy = Math.abs(touch.clientY - gesture.y);
-    if (!gesture.vertical) {
-      if (Math.max(dx,dy) < 6) return;
-      if (dx > dy) {
-        gesture = null;
-        return;
-      }
-      gesture.vertical = true;
-    }
-    event.preventDefault();
-  }, {passive:false});
-  main.addEventListener('touchend', event => {
-    const start = gesture;
-    gesture = null;
-    if (!start?.vertical || event.touches.length) return;
-    const dy = start.y - event.changedTouches[0].clientY;
-    if (Math.abs(dy) >= 32) stepPage(Math.sign(dy));
-  }, {passive:true});
-  main.addEventListener('touchcancel', () => { gesture = null; }, {passive:true});
+  }
+  function updateWheelMode() {
+    sectionTarget = null;
+    if (nativeScroll.matches) window.removeEventListener('wheel', onWheel);
+    else window.addEventListener('wheel', onWheel, {passive:false});
+  }
+  nativeScroll.addEventListener('change', updateWheelMode);
+  updateWheelMode();
 
   // Eight reviews supplied as Google screenshots. The last three excerpts were verified here:
   // https://reviews.birdeye.com/atlas-pest-control-services-156230103072941
@@ -307,6 +276,12 @@
   function report(text, error = false) {
     status.textContent = text;
     status.toggleAttribute('data-error', error);
+    if (nativeScroll.matches) {
+      if (active === sections.length - 1 && status.getBoundingClientRect().bottom > innerHeight) {
+        status.scrollIntoView({block:'nearest'});
+      }
+      return;
+    }
     const pane = form.closest('.pane');
     const bottom = status.getBoundingClientRect().bottom;
     const overflow = bottom - pane.getBoundingClientRect().bottom;
