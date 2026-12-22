@@ -864,29 +864,26 @@ main:has(.hero) + .site-footer {
   main:has(.hero) + .site-footer .footer-grid { padding-top:18px; }
 }
 
-/* Touch scrolling belongs to the document. Let long sections grow so a
-   single pan can continue from their content into the next screen. */
+/* The document snaps between screens. Inside a screen, let the entire
+   section scroll natively, with no snap points or separate pane scroller. */
 @media (pointer:coarse), (max-width:800px) {
-  main:has(.hero) > section, main:has(.hero) + .site-footer {
-    height:auto;
-    min-height:100vh;
-    min-height:100lvh;
-  }
-  /* The first screen opens with browser controls visible. Use stable
-     viewport sizes so collapsing the toolbar doesn't move every section. */
-  main > section.hero { min-height:100svh; }
   main > section:not(.hero) {
-    grid-template-rows:var(--edge) 1fr var(--edge);
+    overflow-y:auto;
+    scrollbar-width:none;
+    scroll-padding-top:var(--edge);
+    grid-template-rows:var(--edge) minmax(min-content,1fr) var(--edge);
   }
-  .pane { overflow-x:clip; overflow-y:visible; }
+  .pane { overflow:visible; }
+  /* The next-section link belongs after the last item, even on short phones. */
+  main > section:not(.hero) .scroll {
+    position:static;
+    transform:none;
+    grid-row:3;
+    place-self:center;
+  }
   html:has(#contact :is(input, textarea):focus) {
-    scroll-snap-type:none;
     scroll-behavior:auto;
   }
-  #contact :is(input, textarea) { scroll-margin-block:var(--edge); }
-  /* On short landscape screens almost every section exceeds the viewport. */
-  @media (max-height:540px) {
-    html:has(.hero) { scroll-snap-type:none; }
-  }
+  #contact :is(input, textarea) { scroll-margin-block:12px; }
 }
 

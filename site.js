@@ -59,8 +59,7 @@
     return remaining > 2;
   }
 
-  // Only the desktop wheel pages through nested panels. Touch and narrow
-  // layouts have a single native scroller, including for long sections.
+  // Let the browser handle touch scrolling all the way to each section edge.
   const nativeScroll = matchMedia('(pointer: coarse), (max-width: 800px)');
   function stepPage(direction) {
     if (scrollY >= footer.offsetTop - 2) {
@@ -276,13 +275,7 @@
   function report(text, error = false) {
     status.textContent = text;
     status.toggleAttribute('data-error', error);
-    if (nativeScroll.matches) {
-      if (active === sections.length - 1 && status.getBoundingClientRect().bottom > innerHeight) {
-        status.scrollIntoView({block:'nearest'});
-      }
-      return;
-    }
-    const pane = form.closest('.pane');
+    const pane = nativeScroll.matches ? contact : form.closest('.pane');
     const bottom = status.getBoundingClientRect().bottom;
     const overflow = bottom - pane.getBoundingClientRect().bottom;
     if (overflow > 0 && overflow < pane.clientHeight) pane.scrollBy({top:overflow + 18});
