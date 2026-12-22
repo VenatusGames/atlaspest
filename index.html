@@ -6,10 +6,10 @@
   <title>Atlas Pest Control | Bucks County, PA</title>
   <meta name="description" content="Professional pest control and removal services serving Bucks County 24/7. Same-day appointments available for urgent situations. Call 215-766-7233.">
   <link rel="icon" href="shield.svg">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=2">
   <script src="roach.js" defer></script>
   <script src="navigation.js" defer></script>
-  <script src="site.js" defer></script>
+  <script src="site.js?v=2" defer></script>
   <script type="application/ld+json">
     {
       "@context":"https://schema.org", "@type":"LocalBusiness", "name":"Atlas Pest Control",
@@ -388,18 +388,20 @@
               <a class="arrow-link" href="https://www.google.com/maps/search/?api=1&amp;query=98+Gruver+Rd+Pipersville+PA+18947" target="_blank" rel="noopener">98 Gruver Rd, Pipersville, PA 18947 <span class="carousel-arrow arrow-out" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></span></a>
             </address>
           </div>
-          <form action="mailto:anypestanytime@gmail.com" method="post" enctype="text/plain">
+          <form action="https://flowform.to/anypestanytime@gmail.com" method="post">
             <h3>Send a message</h3>
+            <input type="hidden" name="_subject" value="Atlas Pest Control | Website service request">
+            <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" hidden>
             <label>First name<input name="first" autocomplete="given-name" required></label>
             <label>Last name<input name="last" autocomplete="family-name" required></label>
             <label>Email<input type="email" name="email" autocomplete="email" required></label>
             <label>Phone<input type="tel" name="phone" autocomplete="tel" required></label>
             <label class="wide">Message<textarea name="message" rows="4" placeholder="What have you noticed, and where?" required></textarea></label>
             <div class="wide actions">
-              <button class="cta" type="submit">Open email draft</button>
+              <button class="cta" type="submit">Send message</button>
               <button type="button" id="copy">Copy message</button>
             </div>
-            <small class="wide" role="status">Review and send in your email app, or copy the message into webmail.</small>
+            <small class="wide" role="status"></small>
           </form>
         </div>
       </div>

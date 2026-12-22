@@ -45,55 +45,96 @@
 
   let lastWheel = -Infinity;
   let lastDirection = 0;
-  let wheelTarget = null;
-  document.addEventListener('scrollend', () => { wheelTarget = null; });
+  const contact = sections.at(-1);
+  const footer = document.querySelector('#site-footer');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let sectionTarget = null;
+  document.addEventListener('scrollend', () => { sectionTarget = null; });
+
+  function canScroll(element, direction) {
+    if (!element) return false;
+    const remaining = direction > 0
+      ? element.scrollHeight - element.clientHeight - element.scrollTop
+      : element.scrollTop;
+    return remaining > 2;
+  }
+
+  // Both input methods page through tall content before leaving its section.
+  function stepPage(direction) {
+    if (scrollY >= footer.offsetTop - 2) {
+      contact.scrollIntoView({block:'start'});
+      return;
+    }
+    const current = sectionTarget ?? active;
+    const pane = sections[current]?.querySelector('.pane');
+    if (canScroll(pane, direction)) {
+      const distance = Math.max(80, pane.clientHeight - 64);
+      pane.scrollBy({top:direction * distance, behavior:reduced.matches ? 'instant' : 'smooth'});
+      return;
+    }
+    const next = current + direction;
+    if (next < 0) return;
+    if ('onscrollend' in document && sections[next]) sectionTarget = next;
+    (sections[next] || footer).scrollIntoView({block:'start'});
+  }
 
   window.addEventListener('wheel', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || document.querySelector('dialog[open]') ||
         Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
     const direction = Math.sign(event.deltaY);
-    const field = event.target.closest('textarea');
-    if (field && (direction < 0 ? field.scrollTop > 0 :
-        field.scrollTop + field.clientHeight < field.scrollHeight - 1)) return;
-
-    const contact = sections.at(-1);
-    const footer = document.querySelector('#site-footer');
-    if (scrollY > contact.offsetTop + 2 && (direction > 0 || scrollY > footer.offsetTop + 2)) return;
+    if (canScroll(event.target.closest('textarea'), direction)) return;
+    if (scrollY >= footer.offsetTop - 2 && (direction > 0 || scrollY > footer.offsetTop + 2)) return;
 
     event.preventDefault();
     // Group the momentum events from a trackpad swipe into one step.
     const continuing = event.timeStamp - lastWheel < 160 && direction === lastDirection;
     lastWheel = event.timeStamp;
     lastDirection = direction;
-    if (continuing) return;
+    if (!continuing) stepPage(direction);
+  }, {passive: false});
 
-    if (scrollY > contact.offsetTop + 2) {
-      contact.scrollIntoView();
+  // Claim only single-finger vertical swipes. Leave taps, zoom, horizontal
+  // controls, text editing, dialogs and the long footer to the browser.
+  const main = document.querySelector('main');
+  let gesture = null;
+  main.addEventListener('touchstart', event => {
+    gesture = null;
+    if (event.touches.length !== 1 || window.visualViewport?.scale > 1 ||
+        event.target.closest('dialog, nav, textarea, input') ||
+        document.activeElement.matches('input, textarea') || document.querySelector('dialog[open]')) return;
+    const touch = event.touches[0];
+    gesture = {x:touch.clientX, y:touch.clientY, vertical:false};
+  }, {passive:true});
+  main.addEventListener('touchmove', event => {
+    if (!gesture) return;
+    if (!event.cancelable || event.touches.length !== 1) {
+      gesture = null;
       return;
     }
-    // A tall panel scrolls inside its own screen before advancing.
-    const current = wheelTarget ?? active;
-    const pane = sections[current].querySelector('.pane');
-    if (pane) {
-      const remaining = direction > 0 ? pane.scrollHeight - pane.scrollTop - pane.clientHeight : pane.scrollTop;
-      if (remaining > 2) {
-        pane.scrollBy({top: direction * Math.max(80, pane.clientHeight - 80),
-          behavior: reduced.matches ? 'instant' : 'smooth'});
+    const touch = event.touches[0];
+    const dx = Math.abs(touch.clientX - gesture.x);
+    const dy = Math.abs(touch.clientY - gesture.y);
+    if (!gesture.vertical) {
+      if (Math.max(dx,dy) < 6) return;
+      if (dx > dy) {
+        gesture = null;
         return;
       }
+      gesture.vertical = true;
     }
-    const next = current + direction;
-    if (!sections[next]) {
-      if (direction > 0) footer.scrollIntoView({block:'start'});
-      return;
-    }
-    if ('onscrollend' in document) wheelTarget = next;
-    sections[next].scrollIntoView({block:'start'});
-  }, {passive: false});
+    event.preventDefault();
+  }, {passive:false});
+  main.addEventListener('touchend', event => {
+    const start = gesture;
+    gesture = null;
+    if (!start?.vertical || event.touches.length) return;
+    const dy = start.y - event.changedTouches[0].clientY;
+    if (Math.abs(dy) >= 32) stepPage(Math.sign(dy));
+  }, {passive:true});
+  main.addEventListener('touchcancel', () => { gesture = null; }, {passive:true});
 
   // Eight reviews supplied as Google screenshots. The last three excerpts were verified here:
   // https://reviews.birdeye.com/atlas-pest-control-services-156230103072941
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const reviews = document.querySelector('#reviews');
   const figures = [...reviews.querySelectorAll('figure')];
   const count = reviews.querySelector('.review-count');
@@ -257,23 +298,60 @@
     form.elements.message.value = 'I’d like help with ' + name.toLowerCase() + '. ';
   }
   const status = form.querySelector('[role="status"]');
+  const submit = form.querySelector('[type="submit"]');
+  const copy = form.querySelector('#copy');
   function message() {
     const data = Object.fromEntries(new FormData(form));
     return [data.first + ' ' + data.last, data.phone, data.email, '', data.message].join('\r\n');
   }
-  form.addEventListener('submit', event => {
+  function report(text, error = false) {
+    status.textContent = text;
+    status.toggleAttribute('data-error', error);
+    const pane = form.closest('.pane');
+    const bottom = status.getBoundingClientRect().bottom;
+    const overflow = bottom - pane.getBoundingClientRect().bottom;
+    if (overflow > 0 && overflow < pane.clientHeight) pane.scrollBy({top:overflow + 18});
+  }
+  form.addEventListener('submit', async event => {
     event.preventDefault();
-    status.textContent = 'Send the draft in your email app. If it didn’t open, copy your message and email anypestanytime@gmail.com.';
-    location.href = form.action + '?subject=Atlas%20service%20request&body=' + encodeURIComponent(message());
+    if (submit.disabled || form.elements._gotcha.value) return;
+    if (location.protocol === 'file:') {
+      report('To submit online, visit atlaspestpa.com. You can also email us directly.', true);
+      return;
+    }
+    const data = new FormData(form);
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 15000);
+    form.setAttribute('aria-busy', 'true');
+    submit.disabled = copy.disabled = true;
+    submit.textContent = 'Sending…';
+    status.textContent = '';
+    try {
+      const response = await fetch(form.action, {
+        method:'POST', body:data, headers:{Accept:'application/json'}, signal:controller.signal
+      });
+      const result = await response.json();
+      if (!response.ok || result.success !== true) throw new Error('Unconfirmed submission');
+      const current = new FormData(form);
+      if ([...data].every(([key, value]) => current.get(key) === value)) form.reset();
+      report('Thank you! Your service request was submitted.');
+    } catch {
+      report('We couldn’t confirm submission. Your message is still here. Please email us directly or call 215-766-7233.', true);
+    } finally {
+      clearTimeout(timeout);
+      submit.disabled = copy.disabled = false;
+      submit.textContent = 'Send message';
+      form.removeAttribute('aria-busy');
+    }
   });
-  document.querySelector('#copy').onclick = async () => {
+  copy.onclick = async () => {
     if (!form.reportValidity()) return;
     const body = message();
     try {
       await navigator.clipboard.writeText(body);
-      status.textContent = 'Message copied. Paste it into an email to anypestanytime@gmail.com.';
+      report('Message copied. Paste it into an email to anypestanytime@gmail.com.');
     } catch {
-      status.textContent = 'Copy the text below and email it to anypestanytime@gmail.com.';
+      report('Copy the text below and email it to anypestanytime@gmail.com.');
       const text = document.createElement('textarea');
       text.readOnly = true;
       text.value = body;

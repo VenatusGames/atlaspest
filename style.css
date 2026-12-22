@@ -509,6 +509,10 @@ input,textarea {
 .actions { gap:20px; flex-wrap:wrap; }
 .actions button { font-size:16px; }
 .actions .cta { padding:15px 22px; border-radius:10px; }
+#contact form [hidden], #contact form [role="status"]:empty { display:none; }
+#contact form[aria-busy] button { cursor:wait; opacity:.7; }
+#contact form [role="status"] { color:var(--ink); }
+#contact form [role="status"][data-error] { color:#962c16; }
 #copy { text-decoration:underline; text-underline-offset:3px; color:var(--green); }
 .legal { margin:auto; width:min(760px,88%); padding:60px 0; overflow-wrap:anywhere; }
 .legal :is(h1,h2,h3) { margin:1.3em 0 .5em; line-height:1.2; }
@@ -751,7 +755,7 @@ input,textarea {
   .reviews .review-source { font-size:15px; }
   #reviews .wrap>p { margin-top:8px; }
 }
-@media (max-height:650px) {
+@media (max-height:650px), (max-width:520px) and (max-height:710px) {
   .reviews h2 { font-size:23px; }
   .review-grid figure { padding:14px; }
   .review-grid { margin:10px 0; }
