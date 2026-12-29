@@ -1,20 +1,4 @@
 (() => {
-  // Center the sniffing mouse until the reticle moves into the A.
-  const logo = document.querySelector('.atlas-logo');
-  function positionIntro() {
-    const center = logo.offsetTop + logo.offsetHeight / 2;
-    const zoom = Math.min(innerHeight * .31, innerWidth * .46, 260) / (logo.offsetWidth * 182 / 1160);
-    logo.style.setProperty('--intro-y', (innerHeight / 2 - center) + 'px');
-    logo.style.setProperty('--intro-scale', Math.max(1, zoom));
-  }
-  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
-    positionIntro();
-    window.addEventListener('resize', positionIntro);
-    const finish = () => window.removeEventListener('resize', positionIntro);
-    logo.addEventListener('animationend', finish, {once:true});
-    logo.addEventListener('animationcancel', finish, {once:true});
-  }
-
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;

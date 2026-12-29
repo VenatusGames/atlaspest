@@ -37,12 +37,12 @@ main > section:not(.hero) .scroll { bottom:calc(var(--edge) / 2 - 22px); }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior:smooth; }
   /* Zoom out before the letters enter so the A stays in frame on phones. */
-  .atlas-logo { animation:logo-rise .7s cubic-bezier(.32,0,.23,1) 1.08s backwards; }
+  .hero.playing .atlas-logo { animation:logo-rise .7s cubic-bezier(.32,0,.23,1) 1.08s backwards; }
   @keyframes logo-rise {
     from { transform:translateY(var(--intro-y,0px)) scale(var(--intro-scale,1)); }
     to { transform:none; }
   }
-  .hero :is(.brand p,.hero-actions,.scroll) {
+  .hero.playing :is(.brand p,.hero-actions,.scroll) {
     animation:welcome .5s cubic-bezier(.2,.8,.25,1) var(--start) backwards;
   }
   .hero .brand p { --start:1.97s; }
@@ -52,6 +52,55 @@ main > section:not(.hero) .scroll { bottom:calc(var(--edge) / 2 - 22px); }
     from { visibility:hidden; opacity:0; translate:0 var(--rise,12px); scale:.98; }
     to { visibility:visible; opacity:1; translate:0 0; scale:1; }
   }
+  .hero.playing .atlas-logo .target {animation:atlas-seat .7s cubic-bezier(.48,0,.22,1) 1.23s backwards}
+  .hero.playing .atlas-logo .mouse {animation:atlas-arrive .32s ease-out backwards}
+  /* The reticle fires at 1s. Change finishes on the flash, before the logo moves. */
+  .hero.playing .atlas-logo .illustration {animation:atlas-simplify .09s ease-in .97s backwards}
+  .hero.playing .atlas-logo .mark {animation:atlas-arrive .09s ease-out .98s backwards}
+  .hero.playing .atlas-logo .snout {transform-origin:-7px 2px;animation:atlas-sniff .34s ease-in-out .12s 3}
+  .hero.playing .atlas-logo .ear {transform-origin:-12px -6px;animation:atlas-twitch .43s .47s}
+  .hero.playing .atlas-logo .eye {transform-origin:-29px 3px;animation:atlas-blink .15s .81s}
+  .hero.playing .atlas-logo .whiskers {transform-origin:-46px 17px;animation:atlas-twitch .17s .12s 6}
+  .hero.playing .atlas-logo .tail {transform-origin:39px -10px;animation:atlas-tail 1.1s ease-in-out}
+  .hero.playing .atlas-logo .scope {animation:atlas-lock .55s cubic-bezier(.22,.75,.26,1) .4s backwards}
+  .hero.playing .atlas-logo .reticle {animation:atlas-recoil .25s .95s}
+  .hero.playing .atlas-logo .flash {animation:atlas-flash .18s .975s}
+  .hero.playing .atlas-logo .echo {animation:atlas-pulse .29s 1s}
+  .hero.playing .atlas-logo .initial {animation:atlas-forge .49s cubic-bezier(.2,.8,.3,1) 1.51s backwards}
+  .hero.playing .atlas-logo .letters {animation:atlas-form .53s cubic-bezier(.2,.8,.3,1) 1.58s backwards}
+  .hero.playing .atlas-logo .trace-stroke {stroke-dasharray:1;animation:atlas-trace .71s cubic-bezier(.26,.56,.22,1) 1.49s backwards}
+  .hero.playing .atlas-logo .spark {animation:atlas-arrive .35s 1.65s backwards}
+  .hero.playing .atlas-logo .sub {animation:atlas-form .48s ease-out 1.79s backwards}
+  .hero.playing .atlas-logo .motto {animation:atlas-form .42s ease-out 1.94s backwards}
+  @keyframes atlas-seat {from{transform:translate(296px,-92px)}to{transform:translate(0,0)}}
+  @keyframes atlas-arrive {from{opacity:0}to{opacity:1}}
+  @keyframes atlas-simplify {from{opacity:1}to{opacity:0}}
+  @keyframes atlas-sniff {45%{transform:translate(-1.4px,-1px) rotate(7deg)}76%{transform:rotate(-1deg)}}
+  @keyframes atlas-blink {50%{transform:scaleY(.05)}}
+  @keyframes atlas-twitch {50%{transform:rotate(9deg)}}
+  @keyframes atlas-tail {0%{transform:rotate(-14deg)}65%{transform:rotate(4deg)}}
+  @keyframes atlas-lock {
+   from{transform:translate(86px,-62px) scale(1.55) rotate(-48deg);opacity:0}
+   35%{opacity:1}
+   70%{transform:translate(-5px,4px) scale(1.11) rotate(-10deg)}
+   88%{transform:translate(0,0) scale(.96) rotate(0)}
+   to{transform:translate(0,0) scale(1) rotate(0)}
+  }
+  @keyframes atlas-recoil {
+    0%,100% {transform:scale(1)}
+    20% {transform:scale(.93)}
+    43% {transform:scale(1.16)}
+    76% {transform:scale(.98)}
+  }
+  @keyframes atlas-flash {
+    0% {opacity:0;transform:scale(.75)}
+    24% {opacity:1;transform:scale(1)}
+    100% {opacity:0;transform:scale(1.12)}
+  }
+  @keyframes atlas-pulse {from{opacity:1;transform:scale(.96)}to{opacity:0;transform:scale(1.53)}}
+  @keyframes atlas-trace {from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+  @keyframes atlas-forge {from{transform:translate(36px,15px);opacity:0}to{transform:none;opacity:1}}
+  @keyframes atlas-form {from{transform:translate(42px,0);opacity:0}to{transform:none;opacity:1}}
   .scroll .carousel-arrow { animation: float 1.9s ease-in-out infinite; }
   @keyframes float { 50% { translate:0 4px; } }
   .reveal, dialog[open], .viewer>* {
@@ -119,7 +168,7 @@ p:not(.label) { margin-top:18px; }
 .trim::after { bottom:-2px; right:-2px; transform:rotate(180deg); }
 .brand { width:100%; }
 .brand h1 { width:min(76vw,92vh,850px); margin:auto; }
-.atlas-logo { width:100%; }
+.atlas-logo > svg { display:block; width:100%; height:auto; }
 .brand p:not(.label) {
   margin:clamp(17px,3.6vh,36px) auto 0;
   font-size:clamp(17px,1.42vw,21px);
