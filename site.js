@@ -1,14 +1,19 @@
 (() => {
-  const shield = document.querySelector('.hero .shield');
-  function positionIntroShield() {
-    // Offsets describe the final layout even while the shield is moving.
-    const center = shield.offsetTop + shield.offsetHeight / 2;
-    const width = Math.min(innerWidth * .56, innerHeight * .36, 360);
-    shield.style.setProperty('--intro-y', (innerHeight / 2 - center) + 'px');
-    shield.style.setProperty('--intro-scale', width / shield.offsetWidth);
+  // Center the sniffing mouse until the reticle moves into the A.
+  const logo = document.querySelector('.atlas-logo');
+  function positionIntro() {
+    const center = logo.offsetTop + logo.offsetHeight / 2;
+    const zoom = Math.min(innerHeight * .31, innerWidth * .46, 260) / (logo.offsetWidth * 182 / 1160);
+    logo.style.setProperty('--intro-y', (innerHeight / 2 - center) + 'px');
+    logo.style.setProperty('--intro-scale', Math.max(1, zoom));
   }
-  positionIntroShield();
-  window.addEventListener('resize', positionIntroShield);
+  if (matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+    positionIntro();
+    window.addEventListener('resize', positionIntro);
+    const finish = () => window.removeEventListener('resize', positionIntro);
+    logo.addEventListener('animationend', finish, {once:true});
+    logo.addEventListener('animationcancel', finish, {once:true});
+  }
 
   const reveal = new IntersectionObserver(entries => {
     for (const entry of entries) {

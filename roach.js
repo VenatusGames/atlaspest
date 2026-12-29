@@ -1,8 +1,8 @@
 (() => {
-  const canvas = document.querySelector('canvas');
+  const layer = document.querySelector('.roach-layer');
+  const canvas = layer.querySelector('canvas');
   const ctx = canvas.getContext('2d');
   const target = document.querySelector('#roach');
-  const hero = document.querySelector('.hero');
   const shell = new Image();
   const splat = new Audio('media/splat.wav');
   const tau = Math.PI * 2;
@@ -13,7 +13,7 @@
   const respawnDelay = 4.5;
 
   let width, height, scale, hitSize, narrow;
-  let course, segment, progress, direction, lower, pose;
+  let course, segment, progress, pose;
   let lastFrame, time = 0, stride = 0, nextPrint = 0;
   let speed = 75, desired = 75, changeAt = 1.8, resting = false;
   let stain = null, entry = null;
@@ -39,40 +39,32 @@
     return {x, y, angle: Math.atan2(dy, dx) + Math.PI / 2, rate: Math.hypot(dx, dy)};
   }
 
-  function route() {
-    // On small screens cross the open space above or below the copy.
-    if (narrow) {
-      const brand = document.querySelector('.brand');
-      const space = lower ? height - brand.offsetTop - brand.offsetHeight : brand.offsetTop;
-      const inset = lower ? Math.min(.52 * space, 76) : 0;
-      course = [-.65, -.25, .12, .4, .72, 1.25, 1.65].map((u, i) => {
-        const fraction = [.47, .35, .5, .22, .61, .42, .55][i] + random(-.06, .06);
-        const y = Math.min(space - 38, inset + (space - inset) * fraction);
-        return [width * (direction > 0 ? u : 1-u), lower ? height-y : y];
-      });
-    } else {
-      const offset = Math.min(.21, (width - 550) / (3 * width));
-      const side = () => random(.05, offset);
-      const edge = () => random(.1, .2);
-      course = [
-        [.57, .86], [.8, .785], [1-side(), .57], [1-side(), .33],
-        [.79, edge()], [.55, edge()], [.38, .14], [.21, edge()],
-        [side(), .32], [side(), .59], [.17, .81], [.32, 1-edge()], [.46, .82]
-      ].map(([u, v]) => [width * (direction > 0 ? u : 1-u), height * (lower ? v : 1-v)]);
-    }
+  function route(direction) {
+    // A shallow figure eight keeps the whole loop inside the strip below the footer.
+    const mid = height / 2;
+    const bend = height * .2;
+    const end = Math.min(width * .16, 74 * scale);
+    const turn = end + Math.min(bend, width * .08);
+    const high = mid - bend, low = mid + bend;
+    const flip = Math.random() < .5;
+    course = [
+      [end, mid], [turn, high], [width * .32, high], [width * .5, mid],
+      [width * .68, low], [width - turn, low], [width - end, mid],
+      [width - turn, high], [width * .68, high], [width * .5, mid],
+      [width * .32, low], [turn, low]
+    ].map(([x, y]) => [direction > 0 ? x : width - x, flip ? height - y : y]);
   }
 
   function start(first) {
-    lower = first || Math.random() < .5;
-    direction = first || Math.random() < .5 ? 1 : -1;
-    route();
-    segment = first ? (narrow ? 3 : 0) : (narrow ? 2 : 4);
-    progress = first ? (narrow ? .66 : .86) : 0;
+    const direction = Math.random() < .5 ? 1 : -1;
+    route(direction);
+    segment = first ? 3 : 1;
+    progress = first ? .42 : 0;
     pose = sample(segment, progress);
     entry = null;
     if (!first) {
       // Join the normal route tangentially, starting beyond the antenna tips.
-      const sign = narrow ? direction : -direction;
+      const sign = direction;
       const edge = sign === 1 ? 0 : width;
       entry = {sign, edge, end: pose, distance: -84, born: time};
       approach();
@@ -89,7 +81,6 @@
         stamp(point, time-age, i++ % 2 ? 1 : -1);
         t -= 14 * scale / point.rate;
         if (t < 0) {
-          if (narrow && s <= 1) break;
           s = (s + course.length - 1) % course.length;
           t += 1;
         }
@@ -136,7 +127,7 @@
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    scale = clamp(Math.min(width/1000, height/700), .77, 1.12);
+    scale = clamp(Math.min(width / 1000, height / 168), .77, 1.12);
     hitSize = Math.max(72, 82 * scale);
     target.style.width = target.style.height = hitSize + 'px';
     narrow = width < 730;
@@ -155,7 +146,7 @@
   }
 
   function drawTrail() {
-    ctx.fillStyle = '#765538';
+    ctx.fillStyle = '#ad8a67';
     for (let i = prints.length - 1; i >= 0; i--) {
       const p = prints[i];
       const fade = 1 - (time - p.born) / printLife;
@@ -199,13 +190,6 @@
     if (progress >= 1) {
       progress -= 1;
       segment = (segment + 1) % course.length;
-      if (!narrow && segment === 0) route();
-      if (narrow && segment === 5) {
-        lower = !lower;
-        direction *= -1;
-        route();
-        segment = 1;
-      }
     }
     pose = sample(segment, progress);
     leavePrint();
@@ -239,7 +223,7 @@
     footX += 2 * (1 - Math.abs(swing));
     stroke(3.6, '#29120c', x,y, kneeX,kneeY);
     stroke(1.7, '#85421e', x,y-1, kneeX,kneeY-1);
-    stroke(2.1, '#35170a', kneeX,kneeY, footX,footY);
+    stroke(2.1, '#72401e', kneeX,kneeY, footX,footY);
     stroke(.85, '#995126', kneeX,kneeY, footX,footY);
     for (const n of [.33, .57, .82]) {
       const tx = kneeX + n*(footX-kneeX), ty = kneeY + n*(footY-kneeY);
@@ -272,7 +256,7 @@
       leg(9,1, 22,11, 20,25, 10, swing);
 
       const wave = Math.sin(time * 5 + side) * 7 + Math.sin(time * 11) * 2;
-      ctx.strokeStyle = '#311a10';
+      ctx.strokeStyle = '#996843';
       ctx.lineWidth = 1.15;
       ctx.beginPath();
       ctx.moveTo(4,-30);
@@ -361,11 +345,11 @@
   let animation;
   shell.onload = () => {
     resize();
-    window.addEventListener('resize', resize);
+    new ResizeObserver(resize).observe(layer);
     new IntersectionObserver(([view]) => {
       cancelAnimationFrame(animation);
       if (view.isIntersecting) animation = requestAnimationFrame(frame);
-    }).observe(hero);
+    }).observe(layer);
   };
   shell.src = 'carapace.svg';
 })();

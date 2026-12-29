@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-5 -5 110 110" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#65dfff"/><stop offset="1" stop-color="#168bff"/>
+    </linearGradient>
+    <g id="shape">
+    <path d="M8 44L19 35V21H30V26L47 13L86 44L81 51L77 48V78H17V48L13 51Z"/>
+    <path d="M52 49L73 42L93 49V64Q92 82 73 91Q52 82 52 64Z"/>
+    </g>
+  </defs>
+  <g>
+    <use xlink:href="#shape" fill="white" stroke="white" stroke-width="16"/>
+    <use xlink:href="#shape" fill="url(#blue)" stroke="#082643" stroke-width="3.2"/>
+    <path d="M23 50L47 31L60 41" fill="none" stroke="#c0eeff" stroke-width="4"/>
+    <path d="M29 79V54H44V79Z" fill="#092543"/>
+    <path d="M56 52L73 46L89 52V64Q88 79 73 86Q56 78 56 64Z" fill="#072346"/>
+    <path fill="white" d="M73 53L77 61H85L79 67L80 76L73 71L65 76L67 67L60 61H69Z"/>
+  </g>
+</svg>

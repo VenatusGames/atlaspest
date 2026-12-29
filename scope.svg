@@ -1,0 +1,29 @@
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 206 206">
+<title>Atlas Pest Control</title>
+<defs><linearGradient id="blue" x2="0" y2="1"><stop stop-color="#65ebff"/><stop offset=".36" stop-color="#05afff"/><stop offset="1" stop-color="#0062eb"/></linearGradient>
+<linearGradient id="metal" x1="0" y1="0" x2=".09" y2="1">
+  <stop stop-color="#7b818d"/><stop offset=".08" stop-color="#c4c7cc"/><stop offset=".32" stop-color="#fdfdfd"/><stop offset=".48" stop-color="#e7e8ea"/><stop offset=".62" stop-color="#969aa4"/><stop offset=".83" stop-color="#abadb4"/><stop offset="1" stop-color="#e2e5e9"/>
+</linearGradient>
+<linearGradient id="edge" x2=".08" y2="1"><stop stop-color="#fff"/><stop offset=".47" stop-color="#aeb6c5"/><stop offset=".51" stop-color="#5b606c"/><stop offset="1" stop-color="white"/></linearGradient>
+<pattern id="brushed" patternUnits="userSpaceOnUse" width="127" height="8"><path d="M0 1h70m5 0h52M7 4h93m8 0h12M33 6h58" stroke="#212836" stroke-opacity=".18" stroke-width=".85"/><path d="M0 3h31m27 0h60M0 7h37m10 0h80" stroke="white" stroke-opacity=".36" stroke-width=".75"/></pattern>
+<path id="mouse-shape" d="M-54 13Q-48-3-39-11C-51-25-34-38-29-17Q-24-19-18-19C-15-41 11-43 6-19Q23-24 36-15C51-27 15-42 33-54C26-36 66-30 41-11Q50-1 46 15L45 21Q50 27 44 29L23 37H17Q13 35 23 29Q7 34-7 30Q-14 38-24 38Q-29 38-18 26L-23 22Q-48 27-54 13Z"/>
+</defs>
+<g transform="translate(103 103)">
+<g fill="none" stroke="url(#blue)" stroke-width="6">
+ <circle r="73"/>
+ <path stroke="#028dff" d="M-91 0h36M55 0h36M0-91v41M0 50v41"/>
+ <path stroke="#5adeff" stroke-width="1.6" d="M-91-2h36M55-2h36M-2-91v41M-2 50v41"/>
+</g>
+<g transform="scale(-1 1)">
+<g class="mark" stroke-linecap="round" stroke-linejoin="round">
+  <use xlink:href="#mouse-shape" y="1.7" fill="#353d49" stroke="#202a3a" stroke-width="2"/>
+  <use xlink:href="#mouse-shape" fill="url(#metal)" stroke="url(#edge)" stroke-width="1.75"/>
+  <use xlink:href="#mouse-shape" fill="url(#brushed)" opacity=".26"/>
+  <g fill="#0a1422">
+    <circle cx="-29" cy="3" r="4.5"/>
+    <path d="M-56 10Q-39 9-51 18ZM-13-6C-20-22-2-39 1-26Q3-12-13-6Z"/>
+    <path d="M-33 23Q-13 17-6 6Q-10 17-23 23L-17 26L-22 30L-30 26Z"/>
+  </g>
+</g>
+</g>
+</g></svg>

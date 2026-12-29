@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-5 -5 110 110" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="blue" x2="0" y2="1">
+      <stop stop-color="#65dfff"/><stop offset="1" stop-color="#168bff"/>
+    </linearGradient>
+    <g id="shape">
+    <path d="M39 36C65 21 91 34 91 50S63 79 39 63Q46 50 39 36Z"/>
+    <path d="M36 37Q43 49 36 62C8 66 8 34 36 37Z"/>
+    </g>
+    <path id="lines" d="M34 39L28 24L18 20M39 36L39 20L48 11M50 35L59 22L75 19M67 34L81 26L90 30M42 62L33 79L22 81M55 65L57 79L66 87M71 66L79 75L90 74M20 44Q3 39 14 25M20 56Q4 64 16 76" fill="none"/>
+  </defs>
+  <g transform="rotate(10 50 50)">
+    <use xlink:href="#shape" fill="white" stroke="white" stroke-width="16"/>
+    <use xlink:href="#lines" stroke="white" stroke-width="17"/>
+    <use xlink:href="#lines" stroke="#082643" stroke-width="5.6"/>
+    <use xlink:href="#shape" fill="url(#blue)" stroke="#082643" stroke-width="3.2"/>
+    <path d="M47 50H90" stroke="#092543" stroke-width="4"/>
+    <path d="M52 38Q68 33 79 40" stroke="#b9f1ff" stroke-width="4" fill="none"/>
+    <circle cx="25" cy="46" r="2.7" fill="#b3edff"/>
+  </g>
+</svg>
