@@ -461,8 +461,9 @@ body:has(dialog[open]) { overflow:hidden; }
   border-color:#328ee7;
   box-shadow:0 14px 36px -12px #007aff38;
 }
-.review-grid [data-slot="left"] { translate:-98% 0; scale:.91; }
-.review-grid [data-slot="right"] { translate:98% 0; scale:.91; }
+.review-grid [data-slot="center"] { translate:var(--swipe,0px) 0; }
+.review-grid [data-slot="left"] { translate:calc(-98% + var(--swipe,0px)) 0; scale:.91; }
+.review-grid [data-slot="right"] { translate:calc(98% + var(--swipe,0px)) 0; scale:.91; }
 .review-grid blockquote { margin-block:auto; padding-block:16px; text-wrap:pretty; font-size:clamp(16px,1.27vw,18px); line-height:1.45; }
 .review-grid figcaption { margin-top:0; }
 .review-nav { position:relative; display:flex; align-items:center; justify-content:center; gap:16px; width:fit-content; margin:auto; }
@@ -638,19 +639,21 @@ input,textarea {
   .service-card .service-icon { width:54px; }
   .steps li { padding:16px; }
 }
+@media (pointer:coarse), (max-width:800px) {
+  .review-grid {
+    touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none;
+    overflow:clip; overflow-clip-margin:16px;
+  }
+  .reviews .review-grid.swiping figure { transition:none; }
+}
 @media (max-width:800px) {
   #services .split { grid-template-columns:1fr; }
   .review-grid figure { width:min(100%,460px); }
-  .review-grid {
-    margin:26px 0; touch-action:pan-y pinch-zoom; user-select:none; -webkit-user-select:none;
-    overflow:clip; overflow-clip-margin:16px;
-  }
-  .review-grid [data-slot="center"] { translate:var(--swipe,0px) 0; }
+  .review-grid { margin:26px 0; }
   .review-grid [data-slot="left"] { translate:calc(-108% + var(--swipe,0px)) 0; }
   .review-grid [data-slot="right"] { translate:calc(108% + var(--swipe,0px)) 0; }
   .review-grid [data-slot]:not([data-slot="center"]) { visibility:hidden; opacity:0; pointer-events:none; }
   .review-grid.swiping :is([data-slot="left"],[data-slot="right"]) { visibility:visible; opacity:1; }
-  .reviews .review-grid.swiping figure { transition:none; }
   .reviews .review-grid [data-slot="away"] { transition:none; }
   @media (prefers-reduced-motion:no-preference) {
     .reviews .review-grid figure {

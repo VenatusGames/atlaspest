@@ -115,7 +115,6 @@
   fullReview.querySelector('.close').onclick = () => fullReview.close();
   fullReview.addEventListener('close', schedule);
   const grid = reviews.querySelector('.review-grid');
-  const mobileReviews = matchMedia('(max-width: 800px)');
   for (const card of figures) {
     const select = document.createElement('button');
     select.className = 'select-review';
@@ -132,7 +131,7 @@
   // Keep vertical panning and zoom native. Only a deliberate horizontal swipe changes cards.
   let swipe = null;
   grid.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || event.button !== 0 || !mobileReviews.matches) return;
+    if (!event.isPrimary || event.button !== 0 || !nativeScroll.matches) return;
     swipe = {id:event.pointerId, x:event.clientX, y:event.clientY};
     clearInterval(timer);
   });
@@ -146,7 +145,7 @@
       grid.setPointerCapture(event.pointerId);
       grid.classList.add('swiping');
     }
-    const limit = grid.clientWidth * .85;
+    const limit = grid.querySelector('[data-slot="center"]').offsetWidth * .85;
     grid.style.setProperty('--swipe', Math.max(-limit,Math.min(limit,dx)) + 'px');
   });
   function endSwipe(event) {
